@@ -1,0 +1,73 @@
+const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+// os nomes trocam como num painel de aeroporto: embaralha e assenta da esquerda para a direita
+function embaralhar(el, final, duracao = 650) {
+  const inicio = performance.now()
+  return new Promise((ok) => {
+    function quadro(agora) {
+      const t = Math.min((agora - inicio) / duracao, 1)
+      const fixas = Math.floor(t * final.length)
+      let txt = final.slice(0, fixas)
+      for (let i = fixas; i < final.length; i++) {
+        txt += final[i] === ' ' ? ' ' : LETRAS[(Math.random() * LETRAS.length) | 0]
+      }
+      el.textContent = txt
+      if (t < 1) requestAnimationFrame(quadro)
+      else ok()
+    }
+    requestAnimationFrame(quadro)
+  })
+}
+
+export function elenco({ reduzido }) {
+  document.querySelectorAll('[data-painel]').forEach((painel) => {
+    const nomes = JSON.parse(painel.dataset.painel)
+    const personagem = painel.querySelector('[data-flip]')
+    const ator = painel.querySelector('[data-flip-ator]')
+    const numero = painel.querySelector('[data-flip-n]')
+    const total = String(nomes.length).padStart(2, '0')
+
+    if (reduzido) {
+      if (nomes.length > 1) {
+        personagem.textContent = nomes.map(([p]) => p).join(' · ')
+        personagem.style.fontSize = '0.55em'
+        ator.textContent = nomes.map(([, a]) => a).join(' · ')
+        numero.textContent = `${total} personagens`
+      }
+      return
+    }
+
+    let i = 0
+    let timer = null
+    let visivel = false
+
+    async function mostrar(n) {
+      const [p, a] = nomes[n]
+      numero.textContent = `${String(n + 1).padStart(2, '0')} / ${total}`
+      ator.style.opacity = 0
+      await embaralhar(personagem, p.toUpperCase())
+      personagem.textContent = p
+      ator.textContent = a
+      ator.style.opacity = 1
+    }
+
+    function rodar() {
+      clearTimeout(timer)
+      if (!visivel || nomes.length < 2) return
+      timer = setTimeout(async () => {
+        i = (i + 1) % nomes.length
+        await mostrar(i)
+        rodar()
+      }, 2200)
+    }
+
+    ator.style.transition = 'opacity .3s'
+
+    new IntersectionObserver(([e]) => {
+      const entrou = e.isIntersecting && !visivel
+      visivel = e.isIntersecting
+      if (entrou) mostrar(i).then(rodar)
+      if (!visivel) clearTimeout(timer)
+    }, { threshold: 0.35 }).observe(painel)
+  })
+}
