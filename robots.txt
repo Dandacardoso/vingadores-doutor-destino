@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://vingadores-doutor-destino.netlify.app/sitemap.xml
