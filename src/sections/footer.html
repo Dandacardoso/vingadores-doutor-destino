@@ -1,0 +1,58 @@
+<footer class="rodape">
+  <div class="fecho">
+    <div class="fecho__ilustra" data-paralaxe="-10" aria-hidden="true">
+      <!-- @include ../assets/emblema.svg -->
+    </div>
+    <p class="fecho__frase">
+      <span class="grot">{{fecho.l1}}</span>
+      <span class="fecho__linha"><span class="grot">{{fecho.l2}}</span>
+        <span class="fecho__junto"><svg class="fecho__wm" viewBox="-35 -709 4322 897" role="img" aria-label="Vingadores"><use href="#wm" x="-35" y="-709" width="4322" height="897"/></svg><span class="orn">?</span></span></span>
+    </p>
+    <p class="mono fecho__apoio">{{fecho.apoio}}</p>
+  </div>
+
+  <div class="rodape__colunas">
+    <div>
+      <p class="mono rodape__rotulo">{{rodape.bora}}</p>
+      <a class="pilula pilula--escura" href="#videos">{{geral.verTrailer}}</a>
+      <a class="pilula pilula--escura" href="#maratona">{{rodape.montar}}</a>
+    </div>
+    <div>
+      <p class="mono rodape__rotulo">{{rodape.estreia}}</p>
+      <p class="mono">{{rodape.info1}}<br>{{rodape.info2}}<br>{{rodape.info3}}</p>
+    </div>
+    <nav aria-label="{{rodape.nav}}">
+      <p class="mono rodape__rotulo">{{rodape.noSite}}</p>
+      <ul class="mono">
+        <li><a href="#estreia">{{nav.estreia}}</a></li>
+        <li><a href="#videos">{{nav.videos}}</a></li>
+        <li><a href="#maratona">{{nav.maratona}}</a></li>
+        <li><a href="#elenco">{{nav.elenco}}</a></li>
+        <li><a href="#regras">{{nav.regras}}</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="mono rodape__rotulo">{{rodape.quem}}</p>
+      <ul class="mono">
+        <li><a href="https://devdandara.com" target="_blank" rel="noopener">Dandara Cardoso</a></li>
+        <li><a href="https://github.com/Dandacardoso/vingadores-doutor-destino" target="_blank" rel="noopener">{{rodape.github}}</a></li>
+        <li><a href="https://www.linkedin.com/in/dandara-c-b4a51a17b/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <svg class="rodape__wm" viewBox="-35 -709 4322 897" aria-hidden="true">
+    <defs>
+      <linearGradient id="wm-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5a5a5a"/>
+        <stop offset="1" stop-color="#141414"/>
+      </linearGradient>
+    </defs>
+    <use href="#wm" x="-35" y="-709" width="4322" height="897" fill="url(#wm-grad)"/>
+  </svg>
+
+  <div class="rodape__final mono">
+    <p>{{rodape.aviso}}</p>
+    <p>{{rodape.feito}}</p>
+  </div>
+</footer>

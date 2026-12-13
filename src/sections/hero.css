@@ -1,0 +1,186 @@
+.hero { position: relative; }
+
+.hero__palco {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* sem transform aqui: o título não pode criar contexto de empilhamento */
+.hero__titulo {
+  position: absolute;
+  left: calc(50% - 43 * var(--u));
+  top: calc(43% - 15 * var(--u));
+  width: calc(86 * var(--u));
+  height: calc(30 * var(--u));
+}
+
+.hero__wm {
+  position: absolute;
+  z-index: 1;
+  left: calc(3 * var(--u));
+  top: 0;
+  width: calc(80 * var(--u));
+  color: var(--verde);
+}
+
+.hero__wm svg { width: 100%; height: auto; overflow: visible; }
+
+.hero__prensa {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: calc(7 * var(--u));
+  font-family: var(--f-grot);
+  font-weight: 800;
+  font-stretch: 86%;
+  font-size: calc(14 * var(--u));
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  color: var(--branco);
+}
+
+.hero__quique { display: block; }
+
+.hero__linha {
+  display: block;
+  line-height: .74;
+  margin-left: calc(14 * var(--u));
+  white-space: nowrap;
+}
+
+.hero__linha--2 { margin-left: 0; margin-top: calc(2.4 * var(--u)); }
+
+.hero__mini {
+  position: absolute;
+  z-index: 3;
+  left: calc(64 * var(--u));
+  top: calc(19.6 * var(--u));
+  width: calc(21 * var(--u));
+  height: calc(10.4 * var(--u));
+  overflow: hidden;
+  background: #0b0f0d;
+  outline: 1px solid var(--verde);
+  outline-offset: 4px;
+}
+
+.hero__mini-video,
+.hero__mini-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+/* o iframe do YouTube é 16:9; cresce um pouco para cobrir a caixa sem faixas */
+.hero__mini-video iframe { inset: -20% -10%; width: 120%; height: 140%; }
+
+.hero__mini-rotulo {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  padding: 2px 6px;
+  background: var(--preto);
+  color: var(--branco);
+  font-size: 10px;
+}
+
+.hero__contador {
+  position: absolute;
+  z-index: 3;
+  left: calc(3 * var(--u));
+  top: calc(15.2 * var(--u));
+  color: var(--branco);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.hero__bloco {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--verde);
+  clip-path: inset(50% 0 50% 0);
+}
+
+.hero__faiscas {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__data {
+  position: absolute;
+  z-index: 3;
+  left: var(--g);
+  bottom: 34px;
+}
+
+.hero__descer {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 26px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+  text-decoration: none;
+}
+
+.hero__descer svg { width: 14px; height: 30px; fill: none; stroke: var(--verde); stroke-width: 2; }
+
+.selo {
+  position: absolute;
+  z-index: 3;
+  right: var(--g);
+  bottom: 22px;
+  width: min(176px, 19vh);
+  color: var(--branco);
+}
+
+.selo__texto { width: 100%; height: auto; overflow: visible; }
+.selo text { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: .1em; fill: currentColor; }
+.selo__giro { transform-origin: 100px 100px; }
+.selo__emblema { position: absolute; inset: 22%; transition: filter .3s; }
+.selo__link { position: absolute; inset: 12%; border-radius: 50%; }
+.hero.no-verde .selo { color: var(--preto); }
+.hero.no-verde .selo .emblema__cheio { fill: var(--preto); }
+.hero.no-verde .selo .emblema__traco { stroke: var(--preto); }
+.hero.no-verde .selo .emblema__vazado { fill: var(--verde); }
+.hero.no-verde .selo .emblema { color: var(--preto); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .selo__giro { animation: girar 18s linear infinite; }
+  .hero__descer svg { animation: desce 1.8s ease-in-out infinite; }
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes desce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@media (max-width: 760px) {
+  .hero__titulo {
+    left: 4vw;
+    top: calc(42% - 34vw);
+    width: 92vw;
+    height: 80vw;
+  }
+
+  .hero__wm { left: 4vw; width: 84vw; }
+  .hero__prensa { top: 10vw; font-size: 17vw; }
+  .hero__linha { margin-left: 12vw; }
+  .hero__linha--2 { margin-left: 0; margin-top: 3vw; }
+  .hero__mini { left: auto; right: 0; top: 44vw; width: 64vw; height: 32vw; }
+  .hero__contador { left: 0; top: 21vw; }
+  .hero__data { bottom: 30px; }
+  .hero__descer { display: none; }
+  .selo { width: 120px; bottom: 16px; }
+}

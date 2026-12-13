@@ -1,0 +1,71 @@
+.videos { padding: 16vh var(--g) 10vh; }
+
+.videos__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 4vh;
+}
+
+.videos h2 .grot { font-size: max(44px, 6.4vw); line-height: .85; }
+.videos h2 .orn { font-size: max(52px, 7.4vw); line-height: .8; color: var(--verde); margin-left: .12em; }
+
+.videos__versoes { display: flex; gap: 10px; }
+.videos__versoes .pilula { background: #141414; color: var(--branco); }
+.videos__versoes .pilula::before { background: var(--cinza); }
+.videos__versoes .pilula[aria-pressed="true"] { background: var(--verde); color: var(--preto); }
+.videos__versoes .pilula[aria-pressed="true"]::before { background: var(--preto); }
+
+.videos__corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 300px);
+  gap: 18px;
+  align-items: start;
+}
+
+.tela {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid var(--verde);
+  background: radial-gradient(ellipse 50% 60% at 50% 50%, rgb(18 160 88 / .22), transparent 70%), #050505;
+}
+
+.tela iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.videos__lista { display: grid; gap: 6px; counter-reset: v; }
+
+.videos__lista button {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  text-align: left;
+  background: #0d0f0e;
+  border: 1px solid #222;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.videos__lista button:hover { border-color: var(--verde); }
+.videos__lista .mono { color: var(--cinza-claro); }
+.videos__lista strong {
+  font-family: var(--f-grot);
+  font-weight: 800;
+  font-stretch: 86%;
+  font-size: 22px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.videos__lista button[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: var(--preto); }
+.videos__lista button[aria-pressed="true"] .mono { color: var(--preto); }
+
+.videos__nota { margin-top: 14px; color: var(--cinza-claro); }
+
+@media (max-width: 900px) {
+  .videos__corpo { grid-template-columns: 1fr; }
+  .videos__lista { grid-template-columns: 1fr 1fr; }
+}

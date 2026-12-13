@@ -1,0 +1,24 @@
+<header class="nav" data-nav>
+  <a class="nav__logo" href="#topo"><span class="nav__emblema"><!-- @include ../assets/emblema.svg --></span><span>Vingadores: Doutor Destino</span></a>
+  <div class="nav__dir">
+    <p class="nav__info mono">{{nav.info1}}<br>{{nav.info2}}</p>
+    <a class="nav__idioma" href="{{nav.idiomaHref}}" hreflang="{{nav.idiomaLang}}" lang="{{nav.idiomaLang}}" aria-label="{{nav.idiomaAria}}">{{nav.idioma}}</a>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-botao>{{nav.menu}}</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu hidden>
+  <nav aria-label="{{nav.secoes}}">
+    <ol class="menu__lista">
+      <li><a href="#estreia"><span class="mono">01</span>{{nav.estreia}}</a></li>
+      <li><a href="#videos"><span class="mono">02</span>{{nav.videos}}</a></li>
+      <li><a href="#maratona"><span class="mono">03</span>{{nav.maratona}}</a></li>
+      <li><a href="#elenco"><span class="mono">04</span>{{nav.elenco}}</a></li>
+      <li><a href="#regras"><span class="mono">05</span>{{nav.regras}}</a></li>
+    </ol>
+  </nav>
+  <div class="menu__pe">
+    <p class="mono">{{menu.pe1}}<br>{{menu.pe2}}</p>
+    <a class="pilula pilula--preta" href="#videos">{{geral.verTrailer}}</a>
+  </div>
+</div>

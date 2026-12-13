@@ -1,0 +1,19 @@
+<section class="estreia" id="estreia" aria-labelledby="estreia-titulo" data-verde>
+  <div class="estreia__marca" aria-hidden="true"><!-- @include ../assets/emblema.svg --></div>
+
+  <div class="estreia__centro">
+    <h2 id="estreia-titulo"><span class="grot">{{estreia.titulo}}</span> <span class="orn">{{estreia.orn}}</span></h2>
+
+    <div class="relogio" data-relogio="grande">
+      <div><span class="relogio__num" data-parte="dias">--</span><span class="mono">{{relogio.dias}}</span></div>
+      <div><span class="relogio__num" data-parte="horas">--</span><span class="mono">{{relogio.horas}}</span></div>
+      <div><span class="relogio__num" data-parte="minutos">--</span><span class="mono">{{relogio.min}}</span></div>
+      <div><span class="relogio__num" data-parte="segundos">--</span><span class="mono">{{relogio.seg}}</span></div>
+    </div>
+    <p class="oculto" aria-live="polite" data-relogio="leitor"></p>
+
+    <p class="mono estreia__texto">{{estreia.texto1}}</p>
+    <p class="mono estreia__texto">{{estreia.texto2}}</p>
+    <a class="pilula pilula--preta" href="#videos">{{geral.verTrailer}}</a>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<section class="hero" id="topo" aria-label="Vingadores: Doutor Destino" data-hero>
+  <div class="hero__palco" data-palco>
+    <div class="hero__titulo" data-titulo>
+      <div class="hero__wm" data-wm>
+        <!-- @include ../assets/vingadores.svg -->
+      </div>
+      <h1 class="hero__prensa" data-prensa>
+        <span class="oculto">Vingadores: </span>
+        <span class="hero__quique" data-quique>
+          <span class="hero__linha">Doutor</span>
+          <span class="hero__linha hero__linha--2">Destino</span>
+        </span>
+      </h1>
+      <a class="hero__mini" href="#videos" aria-label="{{hero.mini}}" data-mini>
+        <span class="hero__mini-video" data-mini-video data-id="OCvR-nay2K0"></span>
+        <span class="hero__mini-rotulo mono" aria-hidden="true">{{hero.miniRotulo}}</span>
+      </a>
+      <p class="hero__contador mono" data-contador>{{hero.estreiaEm}} · <span data-relogio="curto">--</span></p>
+    </div>
+
+    <div class="hero__bloco" data-bloco aria-hidden="true"></div>
+    <canvas class="hero__faiscas" data-faiscas aria-hidden="true"></canvas>
+
+    <p class="hero__data mono" data-pe>{{hero.data}}</p>
+    <a class="hero__descer" href="#estreia" aria-label="{{hero.descer}}" data-pe>
+      <span class="mono">{{hero.role}}</span>
+      <svg viewBox="0 0 20 40" aria-hidden="true"><path d="M10 0v36M2 28l8 9 8-9"/></svg>
+    </a>
+    <div class="selo" data-selo>
+      <svg class="selo__texto" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="selo-circulo" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs>
+        <g class="selo__giro">
+          <text><textPath href="#selo-circulo" textLength="510">{{hero.selo}}</textPath></text>
+        </g>
+      </svg>
+      <span class="selo__emblema"><!-- @include ../assets/emblema.svg --></span>
+      <a class="selo__link" href="#videos" aria-label="{{geral.verTrailer}}"></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+<section class="videos" id="videos" aria-labelledby="videos-titulo">
+  <div class="videos__topo">
+    <h2 id="videos-titulo"><span class="grot">{{videos.titulo}}</span> <span class="orn">{{videos.orn}}</span></h2>
+    <div class="videos__versoes" role="group" aria-label="{{videos.versao}}">
+      <button type="button" class="pilula" data-versao="dub" aria-pressed="true">{{videos.dublado}}</button>
+      <button type="button" class="pilula" data-versao="leg" aria-pressed="false">{{videos.legendado}}</button>
+    </div>
+  </div>
+
+  <div class="videos__corpo">
+    <div class="tela" data-tela></div>
+    <ol class="videos__lista" data-lista>
+      <li><button type="button" data-dub="OCvR-nay2K0" data-leg="bJFPNaWsKXo" aria-pressed="true"><span class="mono">{{videos.v1data}}</span><strong>{{videos.v1}}</strong></button></li>
+      <li><button type="button" data-dub="ntOtyJwxcsM" data-leg="OytKtJPsrBE" aria-pressed="false"><span class="mono">{{videos.v2data}}</span><strong>{{videos.v2}}</strong></button></li>
+      <li><button type="button" data-dub="TcBtFtkQFiU" data-leg="TXi17U3iadY" aria-pressed="false"><span class="mono">{{videos.v3data}}</span><strong>{{videos.v3}}</strong></button></li>
+      <li><button type="button" data-dub="GMtQhGC38yI" data-leg="wYq5buaOQnw" aria-pressed="false"><span class="mono">{{videos.v4data}}</span><strong>{{videos.v4}}</strong></button></li>
+      <li><button type="button" data-dub="3k9vXZ1A2O0" data-leg="20sPlyrMbeY" aria-pressed="false"><span class="mono">{{videos.v5data}}</span><strong>{{videos.v5}}</strong></button></li>
+      <li><button type="button" data-dub="3g6WChxY14I" data-leg="0gF6lT6qGkc" aria-pressed="false"><span class="mono">{{videos.v6data}}</span><strong>{{videos.v6}}</strong></button></li>
+    </ol>
+  </div>
+  <p class="mono videos__nota">{{videos.nota}}</p>
+</section>

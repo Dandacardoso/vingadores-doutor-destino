@@ -1,0 +1,32 @@
+.manifesto {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4vw;
+  padding: 14vh var(--g);
+}
+
+.manifesto__texto {
+  font-family: var(--f-grot);
+  font-weight: 700;
+  font-stretch: 86%;
+  font-size: 5.3vw;
+  line-height: .98;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: var(--cinza-apagado);
+}
+
+.manifesto__texto .linha { display: block; white-space: nowrap; }
+.manifesto__texto .letra { transition: color .2s; }
+.manifesto__texto .acesa { color: var(--branco); }
+
+.manifesto__ilustra { width: 22vw; text-align: center; }
+.manifesto__ilustra .emblema { opacity: .9; }
+.manifesto__ilustra figcaption { margin-top: 14px; color: var(--cinza-claro); }
+
+@media (max-width: 760px) {
+  .manifesto { grid-template-columns: 1fr; }
+  .manifesto__texto { font-size: 7.4vw; }
+  .manifesto__ilustra { width: 46vw; justify-self: end; }
+}
