@@ -1,0 +1,20 @@
+:root {
+  --preto: #000;
+  --branco: #f4f1e8;
+  --verde: #12a058;          /* o verde do Destino, sempre em bloco grande */
+  --cinza-apagado: #2c2f2d;  /* letra apagada do manifesto */
+  --cinza: #6b6b6b;          /* ilustrações */
+  --cinza-claro: #9a9a9a;    /* micro-texto secundário */
+
+  --f-grot: 'Archivo Variable', 'Arial Black', sans-serif;
+  --f-orn: 'Grenze Gotisch Variable', Georgia, serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --g: clamp(16px, 4.4vw, 72px);
+  --nav-h: 76px;
+  --u: min(1vw, 1.55vh);
+}
+
+@media (max-width: 760px) {
+  :root { --nav-h: 60px; }
+}
