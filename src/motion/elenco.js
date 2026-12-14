@@ -19,7 +19,7 @@ function embaralhar(el, final, duracao = 650) {
   })
 }
 
-// fotos opcionais: public/img/elenco/<nome>.jpg (ou .webp). Sem arquivo, o painel fica só com a cor.
+// fotos opcionais: public/img/elenco/<nome>.jpg, .jpeg ou .webp. Sem arquivo, o painel fica só com a cor.
 const PASTA = `${import.meta.env.BASE_URL}img/elenco/`
 const achadas = new Map()
 
@@ -31,7 +31,8 @@ function foto(nome) {
       img.onerror = () => ok(null)
       img.src = `${PASTA}${nome}.${ext}`
     })
-    achadas.set(nome, tentar('jpg').then((url) => url || tentar('webp')))
+    achadas.set(nome, ['jpg', 'jpeg', 'webp'].reduce(
+      (antes, ext) => antes.then((url) => url || tentar(ext)), Promise.resolve(null)))
   }
   return achadas.get(nome)
 }
