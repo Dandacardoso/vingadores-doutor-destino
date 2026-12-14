@@ -2,7 +2,7 @@
 
 Site de fã para a estreia de *Vingadores: Doutor Destino* no Brasil, em português e inglês: contagem regressiva, os vídeos oficiais da Marvel Brasil, o elenco anunciado, uma maratona sem spoiler e as regras que os fãs criaram para a sessão.
 
-**Ver no ar:** https://vingadores-doutor-destino.netlify.app · versão em inglês em [/en/](https://vingadores-doutor-destino.netlify.app/en/)
+**Ver no ar:** https://vingadores-doutor-destino-fa.vercel.app · versão em inglês em [/en/](https://vingadores-doutor-destino-fa.vercel.app/en/)
 
 ## O que tem na página
 
