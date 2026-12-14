@@ -1,5 +1,7 @@
 """Gera maratona, elenco e regras em português e inglês a partir dos dados abaixo."""
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent.parent / 'src' / 'sections'
@@ -159,19 +161,26 @@ def maratona(lang):
 '''
 
 
+def arquivo(nome):
+    base = unicodedata.normalize('NFKD', nome.split(',')[0]).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', base.lower()).strip('-')
+
+
 def elenco(lang):
     t = TXT_ELENCO[lang]
     blocos = []
     for i, (id_, ini, nomes_time, pessoas) in enumerate(TIMES):
         grot, orn = nomes_time[lang]
         lista = [((p_pt if lang == 'pt' else p_en), ator) for p_pt, p_en, ator in pessoas]
-        dados = json.dumps(lista, ensure_ascii=False).replace("'", '&#39;')
+        fotos = [arquivo(p_pt) for p_pt, _, _ in pessoas]
+        dados = json.dumps([[p, a, f] for (p, a), f in zip(lista, fotos)], ensure_ascii=False).replace("'", '&#39;')
         itens = '\n'.join(f'          <li>{p}, {t["vivido"]} {a}</li>' for p, a in lista)
         atores = ', '.join(a for _, a in lista)
         qtd = f'{len(lista)} {t["um"] if len(lista) == 1 else t["varios"]}'
         blocos.append(f'''    <article class="time{' time--vilao' if id_ == 'vilao' else ''}{' time--inverso' if i % 2 else ''}">
       <div class="time__painel" data-painel='{dados}'>
         <span class="time__inicial" aria-hidden="true">{ini}</span>
+        <div class="time__fotos" aria-hidden="true"><img alt="" decoding="async"><img alt="" decoding="async"></div>
         <div class="time__flip" aria-hidden="true">
           <p class="time__personagem" data-flip>{lista[0][0]}</p>
           <p class="time__ator mono" data-flip-ator>{lista[0][1]}</p>
