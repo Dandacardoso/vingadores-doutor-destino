@@ -19,6 +19,43 @@ function embaralhar(el, final, duracao = 650) {
   })
 }
 
+// fotos opcionais: public/img/elenco/<nome>.jpg (ou .webp). Sem arquivo, o painel fica só com a cor.
+const PASTA = `${import.meta.env.BASE_URL}img/elenco/`
+const achadas = new Map()
+
+function foto(nome) {
+  if (!achadas.has(nome)) {
+    const tentar = (ext) => new Promise((ok) => {
+      const img = new Image()
+      img.onload = () => ok(img.src)
+      img.onerror = () => ok(null)
+      img.src = `${PASTA}${nome}.${ext}`
+    })
+    achadas.set(nome, tentar('jpg').then((url) => url || tentar('webp')))
+  }
+  return achadas.get(nome)
+}
+
+function trocaFoto(painel) {
+  const camadas = painel.querySelectorAll('.time__fotos img')
+  let frente = 0
+  return async (nome) => {
+    const url = await foto(nome)
+    if (!url) {
+      camadas.forEach((c) => c.classList.remove('ativa'))
+      painel.classList.remove('com-foto')
+      return
+    }
+    const atras = camadas[1 - frente]
+    atras.src = url
+    try { await atras.decode() } catch {}
+    atras.classList.add('ativa')
+    camadas[frente].classList.remove('ativa')
+    frente = 1 - frente
+    painel.classList.add('com-foto')
+  }
+}
+
 export function elenco({ reduzido }) {
   document.querySelectorAll('[data-painel]').forEach((painel) => {
     const nomes = JSON.parse(painel.dataset.painel)
@@ -26,8 +63,10 @@ export function elenco({ reduzido }) {
     const ator = painel.querySelector('[data-flip-ator]')
     const numero = painel.querySelector('[data-flip-n]')
     const total = String(nomes.length).padStart(2, '0')
+    const trocar = trocaFoto(painel)
 
     if (reduzido) {
+      trocar(nomes[0][2])
       if (nomes.length > 1) {
         personagem.textContent = nomes.map(([p]) => p).join(' · ')
         personagem.style.fontSize = '0.55em'
@@ -42,9 +81,10 @@ export function elenco({ reduzido }) {
     let visivel = false
 
     async function mostrar(n) {
-      const [p, a] = nomes[n]
+      const [p, a, f] = nomes[n]
       numero.textContent = `${String(n + 1).padStart(2, '0')} / ${total}`
       ator.style.opacity = 0
+      trocar(f)
       await embaralhar(personagem, p.toUpperCase())
       personagem.textContent = p
       ator.textContent = a
@@ -66,7 +106,10 @@ export function elenco({ reduzido }) {
     new IntersectionObserver(([e]) => {
       const entrou = e.isIntersecting && !visivel
       visivel = e.isIntersecting
-      if (entrou) mostrar(i).then(rodar)
+      if (entrou) {
+        nomes.forEach(([, , f]) => foto(f))
+        mostrar(i).then(rodar)
+      }
       if (!visivel) clearTimeout(timer)
     }, { threshold: 0.35 }).observe(painel)
   })
