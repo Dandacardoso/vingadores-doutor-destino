@@ -40,6 +40,36 @@
   pointer-events: none;
 }
 
+.time__fotos { position: absolute; inset: 0; }
+
+.time__fotos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity .6s ease, transform 2.4s cubic-bezier(.2, .7, .2, 1);
+}
+
+.time__fotos img.ativa { opacity: 1; transform: scale(1); }
+
+.time__fotos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(0 0 0 / .88), rgb(0 0 0 / .25) 45%, transparent 70%);
+  box-shadow: inset 0 0 0 2px var(--verde);
+  opacity: 0;
+  transition: opacity .6s;
+}
+
+.com-foto .time__fotos::after { opacity: 1; }
+.time__painel.com-foto { color: var(--branco); }
+.com-foto .time__personagem { color: var(--verde); }
+
 .time__flip { position: relative; }
 
 .time__personagem {
@@ -57,6 +87,7 @@
 
 .time__ator { margin-top: 12px; }
 .time__contagem { position: absolute; left: 8%; top: 6%; }
+.com-foto .time__contagem { text-shadow: 0 1px 6px rgb(0 0 0 / .7); }
 
 .time--vilao .time__painel { background: #050505; color: var(--branco); box-shadow: inset 0 0 0 2px var(--verde); }
 .time--vilao .time__inicial { color: rgb(18 160 88 / .28); }
@@ -71,6 +102,10 @@
 .time__nome .orn { display: block; color: var(--verde); font-size: 1.08em; }
 .time__linha { margin-top: 18px; color: var(--cinza-claro); max-width: 44ch; }
 .time--inverso .time__linha { margin-left: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .time__fotos img { transition: none; transform: none; }
+}
 
 @media (max-width: 760px) {
   .time, .time--inverso { grid-template-columns: 1fr; }
