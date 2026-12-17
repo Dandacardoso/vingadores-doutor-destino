@@ -29,11 +29,13 @@
   margin-top: .04em;
 }
 
+.estreia__rotulo { margin: 5vh 0 1.6vh; }
+
 .relogio {
   display: flex;
   justify-content: center;
   gap: clamp(14px, 3vw, 44px);
-  margin: 5vh 0 4.5vh;
+  margin: 0 0 4.5vh;
 }
 
 .relogio div { display: grid; justify-items: center; gap: 4px; }
