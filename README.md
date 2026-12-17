@@ -1,13 +1,13 @@
 # Vingadores: Doutor Destino · site de fã
 
-Site de fã para a estreia de *Vingadores: Doutor Destino* no Brasil, em português e inglês: contagem regressiva, os vídeos oficiais da Marvel Brasil, o elenco anunciado, uma maratona sem spoiler e as regras que os fãs criaram para a sessão.
+Site de fã de *Vingadores: Doutor Destino*, em cartaz no Brasil desde 16 de dezembro de 2026, em português e inglês: um relógio com o tempo de cartaz (antes da estreia, era a contagem regressiva), os vídeos oficiais da Marvel Brasil, o elenco anunciado, uma maratona sem spoiler e as regras que os fãs criaram para a sessão.
 
-**Ver no ar:** https://vingadores-doutor-destino-fa.vercel.app · versão em inglês em [/en/](https://vingadores-doutor-destino-fa.vercel.app/en/)
+**Ver no ar:** https://doutordestino.devdandara.com · versão em inglês em [/en/](https://doutordestino.devdandara.com/en/)
 
 ## O que tem na página
 
 - **Abertura** com fios de luz verde que se fecham no emblema do site, desenhado do zero.
-- **Topo preso à rolagem:** "DOUTOR DESTINO" sobe, desce e achata o "Vingadores" letra por letra, com faíscas num canvas, até a tela virar um bloco verde com a contagem.
+- **Topo preso à rolagem:** "DOUTOR DESTINO" sobe, desce e achata o "Vingadores" letra por letra, com faíscas num canvas, até a tela virar um bloco verde com o relógio.
 - **Vídeos oficiais** (trailer final, Special Look, primeiro trailer e três teasers), dublados ou legendados, que começam sozinhos e sem som quando a seção aparece.
 - **Maratona** com a lista oficial do Disney+: dá para marcar o que já viu, e a lista fica salva no navegador.
 - **Elenco** por equipe, com os nomes trocando como num painel de aeroporto.
