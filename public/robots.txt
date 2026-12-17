@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vingadores-doutor-destino-fa.vercel.app/sitemap.xml
+Sitemap: https://doutordestino.devdandara.com/sitemap.xml
