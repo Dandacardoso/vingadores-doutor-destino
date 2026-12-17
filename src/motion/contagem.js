@@ -3,6 +3,7 @@ const ESTREIA = new Date('2026-12-16T00:00:00-03:00').getTime()
 const dois = (n) => String(n).padStart(2, '0')
 const EN = document.documentElement.lang.startsWith('en')
 
+// depois da estreia o relógio conta para a frente: há quanto tempo está em cartaz
 export function contagem() {
   const curtos = document.querySelectorAll('[data-relogio="curto"]')
   const grandes = document.querySelectorAll('[data-relogio="grande"]')
@@ -10,14 +11,14 @@ export function contagem() {
   let minutoAnterior = null
 
   function atualizar() {
-    const falta = Math.max(0, ESTREIA - Date.now())
-    const dias = Math.floor(falta / 86400000)
-    const horas = Math.floor(falta / 3600000) % 24
-    const minutos = Math.floor(falta / 60000) % 60
-    const segundos = Math.floor(falta / 1000) % 60
+    const passou = Math.abs(Date.now() - ESTREIA)
+    const dias = Math.floor(passou / 86400000)
+    const horas = Math.floor(passou / 3600000) % 24
+    const minutos = Math.floor(passou / 60000) % 60
+    const segundos = Math.floor(passou / 1000) % 60
 
     curtos.forEach((el) => {
-      el.textContent = falta ? `${dois(dias)}D ${dois(horas)}H ${dois(minutos)}M ${dois(segundos)}S` : (EN ? 'in theaters now' : 'já nos cinemas')
+      el.textContent = `${dois(dias)}D ${dois(horas)}H ${dois(minutos)}M ${dois(segundos)}S`
     })
 
     grandes.forEach((el) => {
@@ -30,16 +31,12 @@ export function contagem() {
     // o leitor de tela só ouve a mudança a cada minuto
     if (leitor && minutos !== minutoAnterior) {
       minutoAnterior = minutos
-      leitor.textContent = falta
-        ? EN
-          ? `${dias} days, ${horas} hours and ${minutos} minutes until the release.`
-          : `Faltam ${dias} dias, ${horas} horas e ${minutos} minutos para a estreia.`
-        : EN ? 'The movie is in theaters now.' : 'O filme já está nos cinemas.'
+      leitor.textContent = EN
+        ? `In theaters for ${dias} days, ${horas} hours and ${minutos} minutes.`
+        : `Em cartaz há ${dias} dias, ${horas} horas e ${minutos} minutos.`
     }
-
-    if (!falta) clearInterval(timer)
   }
 
-  const timer = setInterval(atualizar, 1000)
+  setInterval(atualizar, 1000)
   atualizar()
 }
